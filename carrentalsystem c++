@@ -1,0 +1,153 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Car Class
+class Car {
+public:
+    int carID;
+    string brand;
+    string model;
+    float rentPerDay;
+    bool isAvailable;
+
+    Car(int id, string b, string m, float rent) {
+        carID = id;
+        brand = b;
+        model = m;
+        rentPerDay = rent;
+        isAvailable = true;
+    }
+
+    void displayCar() {
+        cout << "ID: " << carID
+             << " | Brand: " << brand
+             << " | Model: " << model
+             << " | Rent/Day: " << rentPerDay
+             << " | Status: " << (isAvailable ? "Available" : "Rented")
+             << endl;
+    }
+};
+
+// Customer Class
+class Customer {
+public:
+    int customerID;
+    string name;
+
+    Customer(int id, string n) {
+        customerID = id;
+        name = n;
+    }
+};
+
+// Rental System Class
+class CarRentalSystem {
+private:
+    vector<Car> cars;
+    vector<Customer> customers;
+
+public:
+    void addCar() {
+        int id;
+        string brand, model;
+        float rent;
+
+        cout << "Enter Car ID: ";
+        cin >> id;
+        cout << "Enter Brand: ";
+        cin >> brand;
+        cout << "Enter Model: ";
+        cin >> model;
+        cout << "Enter Rent per Day: ";
+        cin >> rent;
+
+        cars.push_back(Car(id, brand, model, rent));
+        cout << "Car added successfully!\n";
+    }
+
+    void displayCars() {
+        cout << "\n--- Available Cars ---\n";
+        for (auto &car : cars) {
+            car.displayCar();
+        }
+    }
+
+    void rentCar() {
+        int id;
+        cout << "Enter Car ID to Rent: ";
+        cin >> id;
+
+        for (auto &car : cars) {
+            if (car.carID == id) {
+                if (car.isAvailable) {
+                    car.isAvailable = false;
+                    cout << "Car rented successfully!\n";
+                } else {
+                    cout << "Car is already rented.\n";
+                }
+                return;
+            }
+        }
+        cout << "Car not found.\n";
+    }
+
+    void returnCar() {
+        int id;
+        cout << "Enter Car ID to Return: ";
+        cin >> id;
+
+        for (auto &car : cars) {
+            if (car.carID == id) {
+                if (!car.isAvailable) {
+                    car.isAvailable = true;
+                    cout << "Car returned successfully!\n";
+                } else {
+                    cout << "Car was not rented.\n";
+                }
+                return;
+            }
+        }
+        cout << "Car not found.\n";
+    }
+};
+
+// Main Function
+int main() {
+    CarRentalSystem system;
+    int choice;
+
+    do {
+        cout << "\n===== Car Rental System =====\n";
+        cout << "1. Add Car\n";
+        cout << "2. Display Cars\n";
+        cout << "3. Rent Car\n";
+        cout << "4. Return Car\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            system.addCar();
+            break;
+        case 2:
+            system.displayCars();
+            break;
+        case 3:
+            system.rentCar();
+            break;
+        case 4:
+            system.returnCar();
+            break;
+        case 5:
+            cout << "Exiting...\n";
+            break;
+        default:
+            cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
